@@ -39,6 +39,15 @@ const nextBtnEl = document.querySelector('.next-btn');
 const anwser1 = document.querySelectorAll('.anwser');
 const questionDescribe = document.querySelector('.question-describe');
 
+// create account el
+const fullName = document.getElementById('fullName');
+const email = document.getElementById('email');
+const pwd = document.getElementById('pwd');
+const primaryBtn = document.getElementById('primaryBtn');
+const errorHandle = document.querySelector('.error-handle');
+const createAccountSection  = document.getElementById('create-account-section');
+
+// createAccountSection.classList.add('show-account-field');
 
 let questionIndex = 0; 
 let score = 0;
@@ -142,6 +151,31 @@ function showResult() {
 setQuestionAnwserCha();
 
 
+
+
+primaryBtn.addEventListener('click', emailValidation)
+
+function emailValidation() {
+    if (fullName.value.trim().search(' ') !== -1) {
+        errorHandle.innerHTML = "";
+
+        if (email.value.match(/[a-zA-Z0-9-_\.]+[@]+[a-zA-Z]+[\.]+[a-zA-Z]/)) {
+            errorHandle.innerHTML = "";
+
+            if (pwd.value.match(/[a-zA-Z0-9]+[@#$]/)) {
+                errorHandle.innerHTML = "";
+
+                createAccountSection.classList.add('hide-account-field');
+            } else {
+                errorHandle.innerHTML = "Enter a strong password with (@, #, $) at the end";
+            }
+        } else { 
+            errorHandle.innerHTML = "Please enter a valid email";
+        }
+    } else {
+        errorHandle.innerHTML = "Enter your full name";
+    }
+}
 
 
 // function reset(wholeQuestion) {
