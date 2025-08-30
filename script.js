@@ -47,6 +47,9 @@ const primaryBtn = document.getElementById('primaryBtn');
 const errorHandle = document.querySelector('.error-handle');
 const createAccountSection  = document.getElementById('create-account-section');
 
+const questionsCategorySection = document.getElementById('questions-category-section');
+
+questionsCategorySection.classList.add('hide-quiz-category-field');
 // createAccountSection.classList.add('show-account-field');
 
 let questionIndex = 0; 
@@ -163,9 +166,18 @@ function emailValidation() {
             errorHandle.innerHTML = "";
 
             if (pwd.value.match(/[a-zA-Z0-9]+[@#$]/)) {
-                errorHandle.innerHTML = "";
+                errorHandle.style.color = "green";
+                errorHandle.innerHTML = "Processing your informations...";
 
-                createAccountSection.classList.add('hide-account-field');
+                setTimeout(function() {
+                    errorHandle.innerHTML = "Your account has been created.";
+                }, 3000);
+
+                setTimeout(function() {
+                    createAccountSection.classList.add('hide-account-field');
+                    questionsCategorySection.classList.remove('hide-quiz-category-field');
+                }, 6000);
+
             } else {
                 errorHandle.innerHTML = "Enter a strong password with (@, #, $) at the end";
             }
@@ -176,6 +188,14 @@ function emailValidation() {
         errorHandle.innerHTML = "Enter your full name";
     }
 }
+
+
+
+
+function randFootballQestions() {
+    questionsCategorySection.classList.add('hide-quiz-category-field');
+}
+
 
 
 // function reset(wholeQuestion) {
