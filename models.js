@@ -1,5 +1,23 @@
 "use strick"
 
+
+class questionCategoryTitles {
+    constructor(_questionTitles) {
+        this.questionTitles = _questionTitles;
+    }
+
+    displayQuestionTitles() {
+        this.questionTitles.forEach((questionTitle) => {
+            let TitleEl = document.createElement("li");
+            TitleEl.textContent = questionTitle;
+            const questionTitlesEl = document.getElementById("questionTitles");
+            questionTitlesEl.appendChild(TitleEl);
+        })
+    }
+}
+
+
+
 class Question {
     constructor(_title, _options, _corrAns) {
         this.title = _title;
@@ -49,22 +67,68 @@ class QuestionCategory {
         this.score = 0;
     }
 
-    displayRestartBtn() {
+    // displayRestartBtn() {
+    //     let restartBtn = document.createElement("button");
+    //     restartBtn.className = "primary-btn";
+    //     restartBtn.textContent = "Restart";
+    //     const mountNextBtn = document.querySelector(".app-container");
+    //     mountNextBtn.appendChild(restartBtn);
+
+    //     restartBtn.addEventListener('click', () => {
+    //         restartBtn.style.display = "none"; 
+    //         this.restartQuiz();
+    //     });
+
+        
+    // }
+
+    // displayMenuBtn() {
+    //     let menuBtn = document.createElement("button");
+    //     menuBtn.className = "primary-btn";
+    //     menuBtn.textContent = "Menu";
+    //     const mountNextBtn = document.querySelector(".app-container");
+    //     mountNextBtn.appendChild(menuBtn);
+    //     menuBtn.addEventListener("click", () => {
+    //         questionsCategorySection.classList.remove('hide-quiz-category-field');
+    //         menuBtn.style.display = "none";
+    //         this.restartQuiz();
+    //     });
+    // }
+
+    displayRestartMenuBtn() {
+        let btnDiv = document.createElement("div");
+
         let restartBtn = document.createElement("button");
         restartBtn.className = "primary-btn";
         restartBtn.textContent = "Restart";
-        const mountNextBtn = document.querySelector(".app-container");
-        mountNextBtn.appendChild(restartBtn);
 
-        restartBtn.addEventListener('click', function() {
-            restartBtn.style.display = "none";
-            premierLeagueCategory.restartQuiz();
-        })
+        let menuBtn = document.createElement("button");
+        menuBtn.className = "primary-btn";
+        menuBtn.textContent = "Menu";
+        const mountNextBtn = document.querySelector(".app-container");
+
+        btnDiv.append(restartBtn, menuBtn);
+        mountNextBtn.appendChild(btnDiv);
+
+        restartBtn.addEventListener('click', () => {
+            restartBtn.style.display = "none"; 
+            btnDiv.remove();
+            this.restartQuiz();
+        });
+
+        menuBtn.addEventListener("click", () => {
+            questionsCategorySection.classList.remove('hide-quiz-category-field');
+            menuBtn.style.display = "none";
+            this.cleanUp();
+            btnDiv.remove();
+            this.restartQuiz();
+        });
     }
 
     showCategoryTitle() {
-        let categoryTitleEl = document.createElement('p');
-        categoryTitleEl.className = "category-title";
+        // let categoryTitleEl = document.createElement('p');
+        // categoryTitleEl.className = "category-title";
+        const categoryTitleEl = document.querySelector(".category-title");
         categoryTitleEl.textContent = this.category;
         const mountNode = document.querySelector(".app-container");
         mountNode.appendChild(categoryTitleEl);
@@ -86,8 +150,14 @@ class QuestionCategory {
     }
 
     clearCurrentQuestion() {
-        const mountNode = document.querySelector('.category-container');
-        mountNode.innerHTML = "";
+        const categoryTitleEl = document.querySelector('.category-container');
+        categoryTitleEl.innerHTML = "";
+    }
+
+    cleanUp() {
+        this.clearCurrentQuestion();
+        const categoryTitleEl = document.querySelector(".category-title");
+        categoryTitleEl.textContent = "";
     }
 
     handleOptionSelected(optionButton, correctAnswer) {
@@ -153,7 +223,11 @@ class QuestionCategory {
             mountNode.appendChild(resultEl);
         }
 
-        this.displayRestartBtn();
+        // this.displayRestartBtn();
+
+        // this.displayMenuBtn();
+
+        this.displayRestartMenuBtn();
 
         // restartBtn.style.display = "block";
     }
@@ -189,11 +263,23 @@ const premierLeagueQuestions = [
     new Question("Who holds the record for most Premier League penalties scored?", ["Simon Adingra", "Zach Abbott", "Amine Adli", "Alan Shearer"], "Alan Shearer")
 ]
 
-const premierLeagueCategory = new QuestionCategory("Premier League quiz questions", premierLeagueQuestions);
-
-premierLeagueCategory.start();
-
+const priemierLeagueCategory = new QuestionCategory("Premier League quiz questions", premierLeagueQuestions);
 
 const allCategories = [
-    premierLeagueCategory
+    priemierLeagueCategory 
 ];
+
+const questionTitles = document.getElementById("questionTitles");
+const questionsCategorySection = document.getElementById('questions-category-section');
+
+for (let category of allCategories) {
+    let categoryListItem = document.createElement("li");
+    categoryListItem.className = "category";
+    categoryListItem.textContent = category.category;
+    questionTitles.appendChild(categoryListItem);
+
+    categoryListItem.addEventListener("click", function() {
+        category.start();
+        questionsCategorySection.classList.add('hide-quiz-category-field');
+    })
+}
