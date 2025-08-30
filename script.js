@@ -48,8 +48,10 @@ const errorHandle = document.querySelector('.error-handle');
 const createAccountSection  = document.getElementById('create-account-section');
 
 const questionsCategorySection = document.getElementById('questions-category-section');
+const appSection = document.getElementById('app-section');
 
 questionsCategorySection.classList.add('hide-quiz-category-field');
+appSection.classList.add('hide-app-section');
 // createAccountSection.classList.add('show-account-field');
 
 let questionIndex = 0; 
@@ -194,6 +196,7 @@ function emailValidation() {
 
 function randFootballQestions() {
     questionsCategorySection.classList.add('hide-quiz-category-field');
+    appSection.classList.remove('hide-app-section');
 }
 
 
