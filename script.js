@@ -29,6 +29,63 @@ const questions = [
 
 
 
+const premierLeagueQuestions = [
+    {
+        question: "Which player scored the fasetest hat-trick in the Premier League?",
+        options: ["Erling Haaland", "Bukayo Saks", "Sadio Mane", "Mohamed Salah"],
+        answer: "Sadio Mane"
+    },
+    {
+        question: "Which player, with 653 games, has made the most Premier League appearances",
+        options: ["Gareth Barry", "Tosin Adarabioyo", "Amine Adli", "Zach Abbott"],
+        answer: "Gareth Barry"
+    },
+    {
+        question: "How many clubs competed in the inaugural Premier League season",
+        options: [25, 20, 10, 22],
+        answer: 22
+    },
+    {
+        question: "With 202 clean sheets, whicht goalkeeper has the best record in the Premier League?",
+        options: ["David Raya", "Matz Sels", "Peter Cech", "Roberto Clemente"],
+        answer: "Peter Cech"
+    },
+    {
+        question: "When was the inaugural Premier League season?",
+        options: [1981, 1992, 1985, 1990],
+        answer: 1992
+    },
+    {
+        question: "With 260 goals, who is the Premier League's all-time top scorer?",
+        options: ["Dominik Szoboszlai", "Nayef Aguerd", "Alan Shearer", "Ola Aina"],
+        answer: "Alan Shearer"
+    },
+    {
+        question: "Which team won the first Premier League title?",
+        options: ["Manchester United", "Real Madrid", "Barcelona", "Paris Saint-Germain"],
+        answer: "Manchester United"
+    },
+    {
+        question: "What year was Premier League founded?",
+        options: [1992, 1990, 1978, 1985],
+        answer: 1992
+    },
+    {
+        question: "What was the highest-scoring match in Premier League history?",
+        options: ["5-11", "5-0", "9-0", "2-10"],
+        answer: "9-0"
+    },
+    {
+        question: "Who holds the record for most Premier League assists?",
+        options: ["Alex Ferguson", "Ryan Giggs", "Andy Cole", "Alan Shearer"],
+        answer: "Ryan Giggs"
+    }
+];
+
+
+
+
+
 const mainQuestionEl = document.querySelector('.main-question');
 const questionNo = document.querySelector('.question-no');
 // const anwBtns = document.querySelectorAll('.anw-btn');
@@ -153,7 +210,6 @@ function showResult() {
 }
 
 
-setQuestionAnwserCha();
 
 
 
@@ -197,6 +253,78 @@ function emailValidation() {
 function randFootballQestions() {
     questionsCategorySection.classList.add('hide-quiz-category-field');
     appSection.classList.remove('hide-app-section');
+
+    setQuestionAnwserCha();
+}
+
+
+
+
+// *******************************************************
+// PREMIER LEAGUE QUETIONS FUNCTIONNALITY
+// *******************************************************
+
+
+
+
+// optionIndex = 0;
+// questionIndex = 0; 
+// score = 0;
+
+function setPLQuestionAnwser() {
+    let currentQestion = premierLeagueQuestions[questionIndex];
+    questionNo.innerHTML = questionIndex + 1;
+    mainQuestionEl.innerHTML = currentQestion.question;
+    console.log(anwser1)
+    anwser1.innerHTML = currentQestion.options[optionIndex];
+    anwser1.forEach((anwser) => {
+        anwser.innerHTML = currentQestion.options[optionIndex];
+        optionIndex++;
+
+        anwser.addEventListener('click' , userPLQChoice)
+    });
+}
+
+function userPLQChoice(event) {
+    let useranwser = event.target;
+    let correctAnswer = premierLeagueQuestions[questionIndex].answer;
+
+    if (useranwser.innerHTML == correctAnswer) { 
+        score++;
+        useranwser.className += " correct"; 
+    } else {
+        useranwser.className += " incorrect"; 
+    }
+
+    nextQuestionCha();
+    console.log(useranwser)  
+}
+// nextBtnEl.addEventListener('click' , nextQuestionCha);
+
+function nextQuestionCha() {
+    questionIndex++;
+    optionIndex = 0;
+
+    if (questionIndex < premierLeagueQuestions.length) {
+        setPLQuestionAnwser(); 
+    } else {
+        showResult();
+    }
+}
+
+function showResult() {
+    anwsersEl.remove();
+    nextBtnEl.style.display = 'none';
+    questionDescribe.innerHTML = `You score ${score} / ${premierLeagueQuestions.length}`;
+}
+
+
+function setPremierLeagueQuestions() {
+    questionsCategorySection.classList.add('hide-quiz-category-field');
+    appSection.classList.remove('hide-app-section');
+
+    setPLQuestionAnwser();
+
 }
 
 

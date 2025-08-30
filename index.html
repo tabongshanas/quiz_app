@@ -9,9 +9,9 @@
 </head>
     <body>
 
-        <section id="create-account-section">
+        <!-- <section id="create-account-section">
             <div class="header">
-                create an acount
+                create an account
             </div>
 
             <div class="account-field-container">
@@ -33,10 +33,10 @@
 
                 <p class="error-handle"></p>
             </div>
-        </section>
+        </section> -->
 
 
-        <section id="questions-category-section">
+        <!-- <section id="questions-category-section">
             <div class="header">
                 questions category
             </div>
@@ -44,9 +44,9 @@
             <div class="choice-category">
                 <!-- <div class="category">
                     Premier League quiz questions
-                </div> -->
-                <ol>
-                    <li class="category">Premier League quiz questions</li>
+                </div> 
+                <ol id="questionTitles">
+                    <li class="category" onclick="setPremierLeagueQuestions()">Premier League quiz questions</li>
                     <li class="category">World Cup quiz questions</li>
                     <li class="category">Bizarre football quiz questions</li>
                     <li class="category">Cristiano Ronaldo $ Lionel Messi quiz questions</li>
@@ -59,34 +59,17 @@
                     <li class="category" onclick="randFootballQestions()">Random football quiz questions</li>
                 </ol>
             </div>
-        </section>
+        </section> -->
 
 
         <section id="app-section">
             <div class="app-container">
                 <h1>quiz app</h1>
-                <div class="questions">
-                    <div class="question-describe">
-                        <span class="question-no">1</span>) <span class="main-question">questionA</span>
-                    </div>
 
-                    <div class="anwsers">
-                        <!-- <button class="anw-btn">anwA</button>
-                        <button class="anw-btn">anwB</button>
-                        <button class="anw-btn">anwC</button>
-                        <button class="anw-btn">anwD</button> -->
-                        <!-- <button class="anw-btn"></button> -->
-                        <button class="anw-btn anwser"></button>
-                        <button class="anw-btn anwser"></button>
-                        <button class="anw-btn anwser"></button>
-                        <button class="anw-btn anwser"></button>
-                    </div>
-
-                    <button class="next-btn">Next</button>
-                </div>
+                <div class="category-container"></div>
             </div>
         </section>
 
-        <script src="script.js"></script>
+        <script src="models.js"></script>
     </body>
 </html>
