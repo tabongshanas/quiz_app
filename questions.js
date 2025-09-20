@@ -130,6 +130,19 @@ const laligaQuestions = [
     new Question("Who amoung these players has won the league with both Barcelona and Real Madrid?", ["Robert Prosinecki", "Samuel Eto'o", "Javier Saviola", "Albert Celades"], "Albert Celades")
 ]
 
+const tennisQuestions = [
+    new Question("Who was the first mas to win 20 Grand Slam men's singles titles in the Open era?", ["Jannik Sinner", "Roger Federer", "Carlos Alcaraz", "Novak Djokovic"], "Roger Federer"),
+    new Question("What was the title of the exhibition tennis match between Billie Jean King and Bobby Riggs?", ["The Battle of the Sexes", "The Battle of the six", "The Battle of the Seven", "The Battle of the Seed"], "The Battle of the Sexes"),
+    new Question("What is the name of Andy and Jamie Murray's mother?", ["Angelique Kerber", "Naomi Osaka", "Judy Murray", "Serena Williams"], "Judy Murray"),
+    new Question("What is the technical term for a 40-40 score in tennis?", ["Love", "A tie", "Advantage", "Deuce"], "Deuce"),
+    new Question("Which tennis player had their Australian visa cancelled in 2022 because of their Covid-19 vaccination status?", ["Aryna Sabalenka", "Alexander Zverev", "Novak Djokovic", "Roger Federer"], "Novak Djokovic"),
+    new Question("In what US state does the Indian Wells tournament take place?", ["Florida", "California", "New Jersey", "Texas"], "California"),
+    new Question("Which male tennis player was consistently ranked in the top 10 between 2005 and 2023?", ["Taylor Fritz", "Rafael Nadal", "Jose Acasuso", "Ronald Agenor"], "Rafael Nadal"),
+    new Question("Which former world number one tennis player was nicknamed A-Rod?", ["Wilmer Allison", "Novak Djokovic", "Manuel Alonso", "Andy Roddick"], "Andy Roddick"),
+    new Question("Which Norwegian tennis player did Carlos Alcaraz beat in the 2022 US Open Final?", ["Vladimir Zednik", "Opelka Reilly", "Casper Ruud", "Nava Emilio"], "Casper Ruud"),
+    new Question("ATP is a governing body of the men's professional tennis circuits. But what does acronym ATP stand for?", ["The Association of Tennis Professionals", "The Ace of Tennis Professional", "The Association of Tennis Points", "The Association of Tennis Professional"], "The Association of Tennis Professionals")
+]
+
 
 // creating questions category
 const priemierLeagueCategory = new QuestionCategory("Premier League quiz questions", premierLeagueQuestions);
@@ -138,6 +151,7 @@ const africaCategory = new QuestionCategory("Africa quiz questions", AfricaQuest
 const championLeagueCategory = new QuestionCategory("Champions League quiz questions", championLeagueQuestions);
 const fifaClubWorldCupCategory = new QuestionCategory("FIFA Club World Cup quiz questions" ,fifaClubWorldCupQuestions);
 const laligaCategory = new QuestionCategory("La Liga quiz questions", laligaQuestions);
+const tennisCategory = new QuestionCategory("Tennis quiz questions", tennisQuestions);
 
 
 // taking question category titles
@@ -147,5 +161,7 @@ const allCategories = [
     africaCategory,
     championLeagueCategory,
     fifaClubWorldCupCategory,
-    laligaCategory
+    laligaCategory,
+
+    tennisCategory
 ];
